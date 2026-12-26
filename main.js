@@ -17,19 +17,9 @@ if(visto){const a=$(".arco");a.style.strokeDasharray=o?`${o[1]-o[0]} 24`:"0 24";
 const status=()=>{const[d,h]=agora(),o=H[d],on=!!o&&h>=o[0]&&h<o[1];let s;if(on)s=`até as ${o[1]}h de hoje`;else if(o&&h<o[0])s=`abre hoje às ${o[0]}h`;else{let k=1;while(!H[(d+k)%7])k++;const q=(d+k)%7;s=`abre ${k==1?"amanhã":D[q]} às ${H[q][0]}h`}
 $("[data-est]").textContent=on?"Aberta agora":"Fechada agora";$("[data-status]").textContent=s;mostra()};
 status();setInterval(status,6e4);$$(".dias button").forEach(b=>b.onclick=()=>{sel=+b.dataset.d;mostra()});
-// teste de reação
-const alvo=$(".alvo"),T=$("[data-alvo]"),dica=$("[data-dica]"),seg=m=>(m/1e3).toFixed(3).replace(".",",")+" s";let t0=0,tm,mel=0,trava=0;
-const fase=(e,a,b)=>{alvo.dataset.e=e;T.textContent=a;dica.textContent=b},conta=$("[data-conta]");liga(conta,PADRAO);
-const poe=(s,v)=>{const e=$(s);e.textContent=v;e.classList.remove("novo");void e.offsetWidth;e.classList.add("novo")};
-const toca=t=>{const e=alvo.dataset.e;if(e=="espera"){clearTimeout(tm);trava=t+500;return fase("cedo","Cedo demais.","Toque para tentar de novo")}
-if(e=="ja"){const m=Math.max(1,Math.round(t-t0));trava=t+700;poe("[data-ult]",seg(m));if(!mel||m<mel){mel=m;poe("[data-mel]",seg(m))}liga(conta,`Olá! Fiz ${seg(mel)} no teste de reação do site da Sport Center Reação e quero começar a treinar.`);conta.textContent="Contar para a academia";return fase("fim",seg(m),"Toque para tentar de novo")}
-if(t<trava)return;fase("espera","Espere...","Toque quando ficar vermelho");tm=setTimeout(()=>{fase("ja","Agora!","Toque já");requestAnimationFrame(()=>t0=performance.now());t0=performance.now()},1400+Math.random()*2600)};
-alvo.addEventListener("pointerdown",e=>{if(e.button==0)toca(performance.now())});alvo.addEventListener("keydown",e=>{if((e.key==" "||e.key=="Enter")&&!e.repeat){e.preventDefault();toca(performance.now())}});
-// leitor de tela e outros cliques sem ponteiro
-alvo.addEventListener("click",e=>{if(e.detail==0&&!e.pointerType)toca(performance.now())});
 // a logo do menu e o WhatsApp aparecem quando a logo grande sai da tela
-let topo=true,jogo=false;const zap=()=>$(".wa").classList.toggle("off",topo||jogo);
-new IntersectionObserver(([e])=>{nav.classList.toggle("s",!e.isIntersecting);topo=e.isIntersecting;zap()},{rootMargin:"-70px 0px 0px"}).observe(marca);new IntersectionObserver(([e])=>{jogo=e.isIntersecting;zap()},{threshold:.2}).observe(alvo);
+let topo=true;const zap=()=>$(".wa").classList.toggle("off",topo);
+new IntersectionObserver(([e])=>{nav.classList.toggle("s",!e.isIntersecting);topo=e.isIntersecting;zap()},{rootMargin:"-70px 0px 0px"}).observe(marca);
 // cada bloco entra uma vez, quando aparece
 const olho=new IntersectionObserver(es=>es.forEach(({isIntersecting:v,target:e})=>{if(!v)return;olho.unobserve(e);e.classList.add("v");if(e.matches(".hor__r"))setTimeout(()=>{visto=true;mostra()},250)}),{threshold:.15,rootMargin:"0px 0px -6% 0px"});
 $$("[data-v],[data-w]").forEach(e=>olho.observe(e))}
